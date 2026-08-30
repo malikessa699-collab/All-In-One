@@ -1,0 +1,86 @@
+PREPROCESSING REPORT - STUDENT
+======================================================================
+
+----------------------------------------------------------------------
+STEP 1 - DATA COLLECTION
+----------------------------------------------------------------------
+exams.csv : 1000 rows x 8 cols
+
+----------------------------------------------------------------------
+STEP 2 - DATA UNDERSTANDING
+----------------------------------------------------------------------
+======================================================================
+DATA UNDERSTANDING : student exams dataset
+======================================================================
+Shape                 : 1000 rows x 8 columns
+
+Columns / Dtypes:
+  - 'gender'                       str          missing=0
+  - 'race/ethnicity'               str          missing=0
+  - 'parental level of education'  str          missing=0
+  - 'lunch'                        str          missing=0
+  - 'test preparation course'      str          missing=0
+  - 'math score'                   int64        missing=0
+  - 'reading score'                int64        missing=0
+  - 'writing score'                int64        missing=0
+
+Missing values total : 0
+
+Describe (numeric):
+                              count unique           top freq    mean        std   min   25%   50%    75%    max
+gender                         1000      2          male  508     NaN        NaN   NaN   NaN   NaN    NaN    NaN
+race/ethnicity                 1000      5       group C  323     NaN        NaN   NaN   NaN   NaN    NaN    NaN
+parental level of education    1000      6  some college  224     NaN        NaN   NaN   NaN   NaN    NaN    NaN
+lunch                          1000      2      standard  660     NaN        NaN   NaN   NaN   NaN    NaN    NaN
+test preparation course        1000      2          none  656     NaN        NaN   NaN   NaN   NaN    NaN    NaN
+math score                   1000.0    NaN           NaN  NaN   67.81  15.250196  15.0  58.0  68.0  79.25  100.0
+reading score                1000.0    NaN           NaN  NaN  70.382  14.107413  25.0  61.0  70.5   80.0  100.0
+writing score                1000.0    NaN           NaN  NaN   69.14  15.025917  15.0  59.0  70.0   80.0  100.0
+
+
+----------------------------------------------------------------------
+STEP 3 - DATA CLEANING
+----------------------------------------------------------------------
+Total missing values    : 0
+Verified subject scores are numeric (0-100)
+
+----------------------------------------------------------------------
+STEP 4 - FEATURE ENGINEERING & ENCODING
+----------------------------------------------------------------------
+Engineered target 'average_score' = mean of 3 subjects
+Engineered 'total_score' feature
+One-hot encoded 5 categorical columns -> 17 features
+    - gender_female
+    - gender_male
+    - race/ethnicity_group A
+    - race/ethnicity_group B
+    - race/ethnicity_group C
+    - race/ethnicity_group D
+    - race/ethnicity_group E
+    - parental level of education_associate's degree
+    - parental level of education_bachelor's degree
+    - parental level of education_high school
+    - parental level of education_master's degree
+    - parental level of education_some college
+    - parental level of education_some high school
+    - lunch_free/reduced
+    - lunch_standard
+    - test preparation course_completed
+    - test preparation course_none
+Label-encoded 'test preparation course' for reference
+Final feature matrix    : (1000, 21)
+
+----------------------------------------------------------------------
+STEP 5 - VISUALISATION
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+STEP 6 - SPLIT TRAIN/TEST
+----------------------------------------------------------------------
+Train: 800  Test: 200
+
+----------------------------------------------------------------------
+STEP 7 - MODEL TRAINING & SAVE
+----------------------------------------------------------------------
+Test R2 : 0.9999
+Test MAE: 0.0424 points
